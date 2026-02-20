@@ -1,0 +1,7 @@
+<h2>{% if object %}Редактировать{% else %}Добавить{% endif %} фильм</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Сохранить</button>
+</form>
+<a href="{% url 'movie_list' %}">Назад</a>

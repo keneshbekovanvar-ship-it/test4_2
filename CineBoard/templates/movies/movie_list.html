@@ -1,0 +1,43 @@
+<h1>Список фильмов</h1>
+
+
+<h3>Фильтровать по жанру:</h3>
+<a href="?genre=Ужасы">Ужасы</a> |
+<a href="?genre=Мелодрама">Мелодрама</a> |
+<a href="/">Все</a>
+
+
+<form method="get" style="margin-top:10px;">
+    <input type="text" name="q" placeholder="Поиск по названию" value="{{ request.GET.q }}">
+    <button type="submit">Поиск</button>
+</form>
+
+<hr>
+
+
+{% for movie in movies %}
+    <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+        <h2>{{ movie.title }}</h2>
+        <p>Жанр: {{ movie.genre }}</p>
+        <p>Рейтинг: {{ movie.rating.score }}</p>
+        <p>Теги:
+        {% for tag in movie.tags.all %}
+            #{{ tag.name }}
+        {% endfor %}
+        </p>
+        <a href="{% url 'movie_detail' movie.pk %}">Подробнее</a>
+        {% if user.is_authenticated %}
+            | <a href="{% url 'movie_edit' movie.pk %}">Изменить</a>
+            | <a href="{% url 'movie_delete' movie.pk %}">Удалить</a>
+        {% endif %}
+    </div>
+{% empty %}
+    <p>Фильмов пока нет.</p>
+{% endfor %}
+
+{% if user.is_authenticated %}
+    <a href="{% url 'movie_add' %}" style="font-weight:bold;">Добавить фильм</a>
+{% else %}
+    <p>Чтобы добавить фильм, <a href="{% url 'login' %}">войдите</a></p>
+{% endif %}
+

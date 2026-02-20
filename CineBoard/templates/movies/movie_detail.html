@@ -1,0 +1,29 @@
+<h1>{{ movie.title }}</h1>
+
+<p>{{ movie.description }}</p>
+<p>Жанр: {{ movie.genre }}</p>
+<p>Рейтинг: {{ movie.rating.score }}</p>
+<p>Теги:
+{% for tag in movie.tags.all %}
+    #{{ tag.name }}
+{% endfor %}
+</p>
+
+<hr>
+<h3>Комментарии:</h3>
+{% for comment in movie.comments.all %}
+    <p>{{ comment.author }}: {{ comment.text }} ({{ comment.created_at }})</p>
+{% empty %}
+    <p>Комментариев пока нет.</p>
+{% endfor %}
+
+{% if user.is_authenticated %}
+    <a href="{% url 'add_comment' movie.pk %}">Добавить комментарий</a> |
+    <a href="{% url 'movie_edit' movie.pk %}">Изменить фильм</a> |
+    <a href="{% url 'movie_delete' movie.pk %}">Удалить фильм</a>
+{% else %}
+    <p>Чтобы добавить комментарий или редактировать фильм, <a href="{% url 'login' %}">войдите</a></p>
+{% endif %}
+
+<hr>
+<a href="{% url 'movie_list' %}">Назад к списку фильмов</a>
